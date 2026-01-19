@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16 # Recomenda-se fixar a versão
+    container_name: postgres_brazil_database
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # Adiciona configuração de Fuso Horário
+      TZ: America/Sao_Paulo 
+      PGTZ: America/Sao_Paulo
+    ports:
+      - "5437:5432"
+    volumes: 
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - brazil-network # Define a rede
+
+  redis:
+    image: redis:7 # Recomenda-se fixar a versão
+    container_name: redis_brazil_datastore
+    restart: always
+    ports:
+      - "6311:6379"
+    volumes:
+      - redisdata:/bitnami/redis/data
+    networks:
+      - brazil-network # Define a rede
+
+volumes:
+  pgdata:
+  redisdata:
+
+#NETWORK SERVE PARA ISOLAMENTO DOS CONTAINERS, MELHORANDO A SEGURANÇA E A COMUNICAÇÃO ENTRE ELES
+networks:
+  brazil-network:
+    driver: bridge # Rede para comunicação interna

@@ -1,0 +1,10 @@
+*.env
+.env
+venv_data_brazil/
+brazil_api_types.py
+dataframe.ipynb
+tests.py
+
+__pycache__/
+*.py[cod]
+*$py.class
